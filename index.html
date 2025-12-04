@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Tebak-Tebakan Pengetahuan Indonesia</title>
+    <!-- Load Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Konfigurasi Font Inter -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Background gradient for attractive start screen */
+            background: linear-gradient(135deg, #1f2937 0%, #0d9488 100%);
+        }
+        .game-container {
+            max-width: 500px;
+            width: 95%;
+            padding: 1.5rem;
+        }
+    </style>
+</head>
+<body class="p-4">
+
+<div id="app" class="game-container bg-white shadow-2xl rounded-xl">
+    <!-- Konten akan dimuat di sini oleh JavaScript -->
+</div>
+
+<script>
+    // --- DATA GAME (Daftar Pertanyaan dan Jawaban) ---
+    const QUESTIONS = [
+        // Pertanyaan lama (10)
+        {"pertanyaan": "Apa ibu kota Indonesia?", "jawaban": "jakarta"},
+        {"pertanyaan": "Berapa hasil 2 + 2?", "jawaban": "4"},
+        {"pertanyaan": "Apa warna langit pada siang hari?", "jawaban": "biru"},
+        {"pertanyaan": "Siapa presiden pertama Indonesia?", "jawaban": "soekarno"},
+        {"pertanyaan": "Apa nama planet terdekat dari matahari?", "jawaban": "merkurius"},
+        {"pertanyaan": "Berapa jumlah kaki pada seekor laba-laba?", "jawaban": "8"},
+        {"pertanyaan": "Apa bahasa resmi di Brasil?", "jawaban": "portugis"},
+        {"pertanyaan": "Apa nama sungai terpanjang di dunia?", "jawaban": "amazon"},
+        {"pertanyaan": "Berapa jumlah benua di dunia?", "jawaban": "7"},
+        {"pertanyaan": "Apa simbol kimia untuk air?", "jawaban": "h2o"},
+        
+        // Pertanyaan: Budaya (sekitar 40 pertanyaan)
+        {"pertanyaan": "Apa nama tari tradisional dari Bali yang melibatkan gerakan-gerakan seperti kera?", "jawaban": "kecak"},
+        {"pertanyaan": "Apa makanan khas dari Padang, Sumatra Barat, yang terkenal dengan rendang?", "jawaban": "rendang"},
+        {"pertanyaan": "Apa nama rumah adat dari Jawa Tengah yang berbentuk seperti gunung?", "jawaban": "joglo"},
+        {"pertanyaan": "Apa bahasa daerah yang digunakan di Aceh?", "jawaban": "aceh"},
+        {"pertanyaan": "Apa nama upacara adat di Toraja, Sulawesi Selatan, yang melibatkan pemakaman?", "jawaban": "rambu solo"},
+        {"pertanyaan": "Apa alat musik tradisional dari Sunda, Jawa Barat, yang berbentuk seperti kecapi?", "jawaban": "kecapi"},
+        {"pertanyaan": "Apa nama kain batik khas dari Yogyakarta?", "jawaban": "batik yogyakarta"},
+        {"pertanyaan": "Apa tradisi unik di Papua yang melibatkan pesta dengan tarian dan makanan?", "jawaban": "yospan"},
+        {"pertanyaan": "Apa nama tarian dari Minangkabau yang dilakukan oleh pria?", "jawaban": "randai"},
+        {"pertanyaan": "Apa makanan khas dari Betawi, Jakarta, yang terbuat dari beras ketan?", "jawaban": "ketan item"},
+        {"pertanyaan": "Apa nama rumah adat dari Nias, Sumatra Utara?", "jawaban": "omo sebua"},
+        {"pertanyaan": "Apa tradisi adat di Dayak, Kalimantan, yang melibatkan potong gigi?", "jawaban": "ngayu"},
+        {"pertanyaan": "Apa alat musik dari Bali yang terbuat dari bambu?", "jawaban": "gamelan"},
+        {"pertanyaan": "Apa nama festival budaya di Flores, Nusa Tenggara Timur?", "jawaban": "kecak"},
+        {"pertanyaan": "Apa makanan khas dari Madura yang terkenal dengan sate?", "jawaban": "sate madura"},
+        {"pertanyaan": "Apa nama tarian dari Jawa Timur yang melibatkan topeng?", "jawaban": "topeng"},
+        {"pertanyaan": "Apa tradisi unik di Sasak, Lombok, yang melibatkan perang-perangan?", "jawaban": "perang topat"},
+        {"pertanyaan": "Apa bahasa daerah di Bali?", "jawaban": "bali"},
+        {"pertanyaan": "Apa nama rumah adat dari Toraja?", "jawaban": "tongkonan"},
+        {"pertanyaan": "Apa makanan khas dari Sulawesi Utara yang terbuat dari ikan?", "jawaban": "ikan bakar"},
+        {"pertanyaan": "Apa tarian tradisional dari Aceh yang dilakukan oleh wanita?", "jawaban": "seudati"},
+        {"pertanyaan": "Apa nama kain tenun dari Nusa Tenggara Timur?", "jawaban": "tenun ikat"},
+        {"pertanyaan": "Apa tradisi adat di Minangkabau yang melibatkan rumah gadang?", "jawaban": "rumah gadang"},
+        {"pertanyaan": "Apa alat musik dari Jawa yang terbuat dari logam?", "jawaban": "gong"},
+        {"pertanyaan": "Apa makanan khas dari Papua yang terbuat dari sagu?", "jawaban": "papeda"},
+        {"pertanyaan": "Apa nama upacara adat di Bali yang melibatkan api?", "jawaban": "ngaben"},
+        {"pertanyaan": "Apa tarian dari Sumatra Selatan yang melibatkan payung?", "jawaban": "tari payung"},
+        {"pertanyaan": "Apa bahasa daerah di Sulawesi Tengah?", "jawaban": "bugis"},
+        {"pertanyaan": "Apa nama rumah adat dari Dayak?", "jawaban": "rumah betang"},
+        {"pertanyaan": "Apa tradisi unik di Betawi yang melibatkan ondel-ondel?", "jawaban": "ondel-ondel"},
+        {"pertanyaan": "Apa makanan khas dari Jawa Barat yang terbuat dari singkong?", "jawaban": "tape"},
+        {"pertanyaan": "Apa tarian tradisional dari Kalimantan Timur?", "jawaban": "tari hudoq"},
+        {"pertanyaan": "Apa nama festival budaya di Yogyakarta?", "jawaban": "sekaten"},
+        {"pertanyaan": "Apa alat musik dari Sumatra Barat yang terbuat dari kulit?", "jawaban": "saluang"},
+        {"pertanyaan": "Apa tradisi adat di Papua yang melibatkan ukiran kayu?", "jawaban": "ukiran asmat"},
+        {"pertanyaan": "Apa makanan khas dari Nusa Tenggara Barat?", "jawaban": "ayam taliwang"},
+        {"pertanyaan": "Apa nama tarian dari Jawa Tengah yang melibatkan wayang?", "jawaban": "wayang kulit"},
+        
+        // Pertanyaan: Agama (sekitar 30 pertanyaan)
+        {"pertanyaan": "Apa agama mayoritas di Indonesia?", "jawaban": "islam"},
+        {"pertanyaan": "Apa nama kitab suci dalam agama Islam?", "jawaban": "alquran"},
+        {"pertanyaan": "Apa nama dewa utama dalam agama Hindu di Bali?", "jawaban": "siwa"},
+        {"pertanyaan": "Apa agama yang dominan di Bali?", "jawaban": "hindu"},
+        {"pertanyaan": "Apa nama tokoh utama dalam agama Buddha?", "jawaban": "sidharta gautama"},
+        {"pertanyaan": "Apa hari suci dalam agama Kristen?", "jawaban": "minggu"},
+        {"pertanyaan": "Apa nama ibadah wajib dalam agama Islam?", "jawaban": "sholat"},
+        {"pertanyaan": "Apa simbol agama Hindu yang berbentuk OM?", "jawaban": "om"},
+        {"pertanyaan": "Apa agama yang menggunakan stupa sebagai tempat ibadah?", "jawaban": "buddha"},
+        {"pertanyaan": "Apa nama nabi terakhir dalam agama Islam?", "jawaban": "muhammad"},
+        {"pertanyaan": "Apa tradisi puasa dalam agama Hindu disebut?", "jawaban": "nyepi"},
+        {"pertanyaan": "Apa agama yang merayakan Hari Raya Natal?", "jawaban": "kristen"},
+        {"pertanyaan": "Apa nama kitab suci dalam agama Kristen?", "jawaban": "injil"},
+        {"pertanyaan": "Apa ajaran utama dalam agama Buddha?", "jawaban": "delapan jalan mulia"},
+        {"pertanyaan": "Apa nama bulan puasa dalam agama Islam?", "jawaban": "ramadhan"},
+        {"pertanyaan": "Apa simbol agama Kristen?", "jawaban": "salib"},
+        {"pertanyaan": "Apa agama yang memiliki konsep karma?", "jawaban": "hindu"},
+        {"pertanyaan": "Apa nama tempat ibadah dalam agama Islam?", "jawaban": "masjid"},
+        {"pertanyaan": "Apa tradisi agama Buddha di Indonesia?", "jawaban": "waisak"},
+        {"pertanyaan": "Apa nama dewi dalam agama Hindu?", "jawaban": "durga"},
+        {"pertanyaan": "Apa agama yang menggunakan doa rosario?", "jawaban": "katolik"},
+        {"pertanyaan": "Apa ajaran tentang reinkarnasi dalam agama?", "jawaban": "hindu"},
+        {"pertanyaan": "Apa nama festival agama Islam di Indonesia?", "jawaban": "idul fitri"},
+        {"pertanyaan": "Apa simbol agama Buddha?", "jawaban": "dharmachakra"},
+        {"pertanyaan": "Apa agama yang merayakan Hari Raya Imlek?", "jawaban": "konghucu"},
+        {"pertanyaan": "Apa nama tokoh dalam agama Kristen?", "jawaban": "yesus"},
+        {"pertanyaan": "Apa tradisi ziarah dalam agama Islam?", "jawaban": "haji"},
+        {"pertanyaan": "Apa ajaran tentang nirwana dalam agama?", "jawaban": "buddha"},
+        {"pertanyaan": "Apa agama yang memiliki konsep trinitas?", "jawaban": "kristen"},
+        
+        // Pertanyaan: Sejarah (sekitar 30 pertanyaan)
+        {"pertanyaan": "Siapa proklamator kemerdekaan Indonesia?", "jawaban": "soekarno"},
+        {"pertanyaan": "Apa nama kerajaan Hindu-Buddha di Jawa Tengah?", "jawaban": "mataram"},
+        {"pertanyaan": "Kapan Indonesia merdeka?", "jawaban": "1945"},
+        {"pertanyaan": "Siapa raja terkenal dari Majapahit?", "jawaban": "hayam wuruk"},
+        {"pertanyaan": "Apa nama perang yang terjadi antara Belanda dan Indonesia?", "jawaban": "perang kemerdekaan"},
+        {"pertanyaan": "Siapa tokoh wanita dalam sejarah Indonesia yang terkenal dengan 'Kartini'?", "jawaban": "ra kartini"},
+        {"pertanyaan": "Apa nama kerajaan Islam pertama di Indonesia?", "jawaban": "samudra pasai"},
+        {"pertanyaan": "Siapa presiden kedua Indonesia?", "jawaban": "soeharto"},
+        {"pertanyaan": "Apa nama peristiwa G30S/PKI?", "jawaban": "gerakan 30 september"},
+        {"pertanyaan": "Siapa penjelajah Portugis yang datang ke Indonesia?", "jawaban": "vascoda gama"},
+        {"pertanyaan": "Apa nama kerajaan di Bali yang terkenal dengan Hindu?", "jawaban": "gelgel"},
+        {"pertanyaan": "Kapan VOC didirikan?", "jawaban": "1602"},
+        {"pertanyaan": "Siapa tokoh dari Aceh yang melawan Belanda?", "jawaban": "cut nyak dien"},
+        {"pertanyaan": "Apa nama perjanjian yang mengakhiri perang dunia II?", "jawaban": "konferensi yalta"},
+        {"pertanyaan": "Siapa raja dari Sriwijaya?", "jawaban": "dharmapala"},
+        {"pertanyaan": "Apa nama revolusi sosial di Indonesia pada 1965?", "jawaban": "g30s"},
+        {"pertanyaan": "Siapa tokoh dari Minangkabau yang terkenal dengan pendidikan?", "jawaban": "ki hajar dewantara"},
+        {"pertanyaan": "Apa nama kerajaan di Sumatra Utara?", "jawaban": "srivijaya"},
+        {"pertanyaan": "Kapan reformasi di Indonesia dimulai?", "jawaban": "1998"},
+        {"pertanyaan": "Siapa penulis 'Bung Karno'?", "jawaban": "soekarno"},
+        {"pertanyaan": "Apa nama perang Diponegoro?", "jawaban": "perang jawa"},
+        {"pertanyaan": "Siapa tokoh dari Papua yang terkenal dengan integrasi?", "jawaban": "nicolaus aru"},
+        {"pertanyaan": "Apa nama kerajaan di Sulawesi?", "jawaban": "bone"},
+        {"pertanyaan": "Kapan Indonesia bergabung dengan PBB?", "jawaban": "1950"},
+        {"pertanyaan": "Siapa tokoh dari Jawa Timur yang melawan kolonial?", "jawaban": "pangeran diponegoro"},
+        {"pertanyaan": "Apa nama peristiwa Sumpah Pemuda?", "jawaban": "sumpah pemuda"},
+        {"pertanyaan": "Siapa raja dari Majapahit yang terkenal?", "jawaban": "tribhuwana wijayatunggadewi"},
+        {"pertanyaan": "Apa nama kerajaan di Kalimantan?", "jawaban": "kutai"},
+        {"pertanyaan": "Kapan Indonesia menjadi republik?", "jawaban": "1945"}
+    ];
+
+    const NUM_QUESTIONS = 5;
+    let score = 0;
+    let selectedQuestions = [];
+    let currentQuestionIndex = 0;
+    const app = document.getElementById('app');
+
+    // Helper function to set the content of the app container
+    const setScreen = (content) => {
+        app.innerHTML = content;
+    };
+
+    // Helper function to shuffle an array
+    const shuffleArray = (array) => {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    };
+
+    // --- GAME STATES ---
+
+    /**
+     * Tampilkan halaman awal/login yang menarik.
+     */
+    const showLogin = () => {
+        const loginContent = `
+            <div class="text-center p-6 sm:p-8">
+                <h1 class="text-3xl font-extrabold text-gray-800 mb-2">Quiz Nusantara</h1>
+                <p class="text-lg text-teal-600 font-semibold mb-6">Uji Pengetahuan Budaya, Agama, dan Sejarah Indonesia</p>
+                
+                <div class="bg-teal-50 border-l-4 border-teal-500 text-teal-800 p-4 rounded-lg mb-6 shadow-inner" role="alert">
+                    <p class="font-bold">Peraturan:</p>
+                    <p class="text-sm mt-1">Anda akan menjawab ${NUM_QUESTIONS} pertanyaan acak. Jawab menggunakan **huruf kecil** tanpa spasi di awal/akhir.</p>
+                </div>
+
+                <div class="space-y-4 mb-8">
+                    <input type="text" id="username" placeholder="Masukkan Nama Anda (Opsional)" 
+                           class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 transition duration-150" />
+                </div>
+
+                <button onclick="startGame()" 
+                        class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 rounded-xl transition duration-300 ease-in-out transform hover:scale-[1.02] shadow-lg shadow-teal-500/50">
+                    Mulai Game Sekarang!
+                </button>
+            </div>
+        `;
+        setScreen(loginContent);
+    };
+
+    /**
+     * Mempersiapkan dan memulai permainan.
+     */
+    const startGame = () => {
+        score = 0;
+        currentQuestionIndex = 0;
+
+        // Shuffle questions and select the required number
+        selectedQuestions = shuffleArray([...QUESTIONS]).slice(0, NUM_QUESTIONS);
+        
+        displayQuestion();
+    };
+
+    /**
+     * Menampilkan pertanyaan saat ini.
+     */
+    const displayQuestion = () => {
+        if (currentQuestionIndex >= NUM_QUESTIONS) {
+            showResults();
+            return;
+        }
+
+        const currentQ = selectedQuestions[currentQuestionIndex];
+        const questionNumber = currentQuestionIndex + 1;
+
+        const questionContent = `
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-xl font-bold text-teal-600">Pertanyaan ${questionNumber} dari ${NUM_QUESTIONS}</span>
+                    <span class="text-lg font-semibold text-gray-700">Skor: ${score}</span>
+                </div>
+                
+                <div class="bg-gray-50 p-5 rounded-lg mb-6 shadow-md border-t-4 border-teal-400">
+                    <p class="text-2xl font-medium text-gray-800">${currentQ.pertanyaan}</p>
+                </div>
+
+                <form id="answerForm" class="space-y-4" onsubmit="event.preventDefault(); checkAnswer();">
+                    <input type="text" id="playerAnswer" placeholder="Masukkan Jawaban Anda (huruf kecil)" 
+                           class="w-full p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200 transition duration-150" required />
+                    <button type="submit" 
+                            class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 rounded-lg transition duration-300 ease-in-out shadow-md">
+                        Jawab
+                    </button>
+                </form>
+
+                <p id="feedback" class="mt-4 text-center font-medium"></p>
+            </div>
+        `;
+        setScreen(questionContent);
+        document.getElementById('playerAnswer').focus(); // Focus on the input field
+    };
+
+    /**
+     * Memeriksa jawaban pemain.
+     */
+    window.checkAnswer = () => {
+        const inputElement = document.getElementById('playerAnswer');
+        const feedbackElement = document.getElementById('feedback');
+        const submitButton = document.querySelector('button[type="submit"]');
+
+        if (!inputElement || !feedbackElement || !submitButton) return;
+
+        const playerAnswer = inputElement.value.toLowerCase().trim();
+        const correctQ = selectedQuestions[currentQuestionIndex];
+        const correctAnswer = correctQ.jawaban;
+        
+        // Disable input and button temporarily
+        inputElement.disabled = true;
+        submitButton.disabled = true;
+        
+        const nextButton = document.createElement('button');
+        nextButton.className = 'w-full mt-4 bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 rounded-lg transition duration-300 shadow-md';
+        nextButton.textContent = (currentQuestionIndex < NUM_QUESTIONS - 1) ? "Lanjut ke Pertanyaan Berikutnya" : "Lihat Hasil Akhir";
+        nextButton.onclick = () => {
+            currentQuestionIndex++;
+            displayQuestion();
+        };
+
+        if (playerAnswer === correctAnswer) {
+            score++;
+            feedbackElement.className = 'mt-4 text-center font-bold text-green-600 p-2 bg-green-100 rounded-md';
+            feedbackElement.innerHTML = `Jawaban Benar! Skor Anda sekarang: ${score}`;
+        } else {
+            feedbackElement.className = 'mt-4 text-center font-bold text-red-600 p-2 bg-red-100 rounded-md';
+            feedbackElement.innerHTML = `Salah! Jawaban yang benar adalah: <span class="text-red-800">${correctAnswer}</span>`;
+        }
+        
+        // Replace the "Jawab" button with the "Lanjut" button
+        submitButton.parentNode.replaceChild(nextButton, submitButton);
+    };
+
+    /**
+     * Menampilkan hasil akhir permainan.
+     */
+    const showResults = () => {
+        const finalResults = `
+            <div class="text-center p-8">
+                <h2 class="text-3xl font-extrabold text-teal-600 mb-4">Game Selesai!</h2>
+                <div class="bg-teal-500 p-6 rounded-lg shadow-xl mb-6">
+                    <p class="text-white text-lg">Skor Akhir Anda:</p>
+                    <p class="text-6xl font-black text-white mt-2">${score} / ${NUM_QUESTIONS}</p>
+                </div>
+                
+                <p class="text-gray-700 text-md mb-8">
+                    Terima kasih telah berpartisipasi dalam Quiz Nusantara!
+                </p>
+
+                <button onclick="showLogin()" 
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition duration-300 ease-in-out transform hover:scale-105 shadow-lg shadow-blue-500/50">
+                    Main Lagi
+                </button>
+            </div>
+        `;
+        setScreen(finalResults);
+    };
+
+    // Global Exposure for HTML onclick/onsubmit handlers
+    window.startGame = startGame;
+    window.showLogin = showLogin;
+
+    // Inisialisasi: Mulai dengan halaman login
+    window.onload = showLogin;
+</script>
+
+</body>
+</html>
